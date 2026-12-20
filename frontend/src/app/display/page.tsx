@@ -195,6 +195,11 @@ export default function DisplayPage() {
     center: 'text-center',
     right: 'text-right',
   }[config.textAlign] || 'text-center';
+  const horizontalJustify = {
+    left: 'flex-start',
+    center: 'center',
+    right: 'flex-end',
+  }[config.horizontalAlignment] || 'center';
 
   const rawText = config.normalizeLineBreaks ? normalizeText(display.verseText) : display.verseText;
 
@@ -241,14 +246,19 @@ export default function DisplayPage() {
         className="absolute transition-all duration-300"
         style={{
           ...verticalPositionStyle,
-          left: `${config.marginLeft + config.horizontalOffset}px`,
+          left: `${config.marginLeft}px`,
           right: `${config.marginRight}px`,
+          display: 'flex',
+          justifyContent: horizontalJustify,
         }}
       >
         <div
           key={animationKey}
           className="animate-fade-in"
           style={{
+            width: '100%',
+            maxWidth: `${config.maxWidth}px`,
+            transform: config.horizontalOffset ? `translateX(${config.horizontalOffset}px)` : undefined,
             background: config.showPanel
               ? `rgba(${parseInt(config.panelBackground.slice(1, 3), 16)}, ${parseInt(config.panelBackground.slice(3, 5), 16)}, ${parseInt(config.panelBackground.slice(5, 7), 16)}, ${config.panelOpacity})`
               : 'transparent',

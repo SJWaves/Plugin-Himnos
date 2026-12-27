@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import path from 'path'
+import { rmSync } from 'node:fs'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 
@@ -10,6 +11,14 @@ export default defineConfig(({ command }) => ({
     // Tailwind is not being actively used – do not remove them
     react(),
     tailwindcss(),
+    ...(command === 'build'
+      ? [{
+          name: 'clean-docs-assets',
+          buildStart() {
+            rmSync(path.resolve(__dirname, '../docs/assets'), { recursive: true, force: true })
+          },
+        }]
+      : []),
   ],
   build: {
     outDir: '../docs',
